@@ -442,35 +442,45 @@ export const dailyVideos = [
   {
     day: 3,
     title: "Day 3 精選短片",
-    videoType: "googlePhotos",
+    videoType: "youtube",
+    youtubeUrl: "https://youtu.be/5cyUVcV0DuQ",
+    youtubeEmbedUrl: "https://www.youtube.com/embed/5cyUVcV0DuQ",
     googlePhotosUrl: "",
     thumbnail: ""
   },
   {
     day: 4,
     title: "Day 4 精選短片",
-    videoType: "googlePhotos",
+    videoType: "youtube",
+    youtubeUrl: "https://youtu.be/t5dZzx28_1Q",
+    youtubeEmbedUrl: "https://www.youtube.com/embed/t5dZzx28_1Q",
     googlePhotosUrl: "",
     thumbnail: ""
   },
   {
     day: 5,
     title: "Day 5 精選短片",
-    videoType: "googlePhotos",
+    videoType: "youtube",
+    youtubeUrl: "https://youtu.be/5BDE9K95_WQ",
+    youtubeEmbedUrl: "https://www.youtube.com/embed/5BDE9K95_WQ",
     googlePhotosUrl: "",
     thumbnail: ""
   },
   {
     day: 6,
     title: "Day 6 精選短片",
-    videoType: "googlePhotos",
+    videoType: "youtube",
+    youtubeUrl: "https://youtu.be/K9dmRLJQHSw",
+    youtubeEmbedUrl: "https://www.youtube.com/embed/K9dmRLJQHSw",
     googlePhotosUrl: "",
     thumbnail: ""
   },
   {
     day: 7,
     title: "Day 7 精選短片",
-    videoType: "googlePhotos",
+    videoType: "youtube",
+    youtubeUrl: "https://youtu.be/fmhFEYx0Zg4",
+    youtubeEmbedUrl: "https://www.youtube.com/embed/fmhFEYx0Zg4",
     googlePhotosUrl: "",
     thumbnail: ""
   },

@@ -1,12 +1,15 @@
 import { Calendar, MapPin, Navigation, Compass, Shield, Award, ChevronRight, BarChart2, MessageSquare, Camera, BookOpen } from "lucide-react";
 import FeatureEntryCard from "../components/FeatureEntryCard";
+import { rideTotals, tripIntro, tripPoem } from "../data/publicManualData";
 
 export default function HomePage({ setCurrentTab }) {
   const stats = [
     { label: "活動日期", value: "2026/5/27 － 6/3", icon: Calendar, color: "text-biker-navy" },
     { label: "行程天數", value: "8 天 (騎乘 7 天)", icon: Compass, color: "text-biker-navy" },
-    { label: "總距離", value: "約 736 km", icon: Navigation, color: "text-biker-orange" },
-    { label: "總爬升", value: "約 11,841 m", icon: BarChart2, color: "text-biker-green" },
+    { label: "計畫總距離", value: `${rideTotals.plannedKm.toLocaleString("en-US")} km`, icon: Navigation, color: "text-biker-orange" },
+    { label: "計畫總爬升", value: `${rideTotals.plannedElevationM.toLocaleString("en-US")} m`, icon: BarChart2, color: "text-biker-green" },
+    { label: "實騎總距離（完騎證書）", value: `${rideTotals.actualKm.toFixed(2)} km`, icon: Navigation, color: "text-biker-orange" },
+    { label: "實騎總爬升（完騎證書）", value: `${rideTotals.actualElevationM.toLocaleString("en-US")} m`, icon: BarChart2, color: "text-biker-green" },
     { label: "集合地點", value: "松山機場第一停車場", icon: MapPin, color: "text-slate-600", fullWidth: true },
     { label: "起訖點", value: "富貴角燈塔 ➡️ 鵝鑾鼻燈塔", icon: Award, color: "text-biker-orange", fullWidth: true },
     { label: "領騎與領隊", value: "山神 (領騎) / CP Volvo (領隊)", icon: Shield, color: "text-biker-green", fullWidth: true },
@@ -18,7 +21,7 @@ export default function HomePage({ setCurrentTab }) {
     {
       id: "story",
       title: "壯騎故事｜每日圖文手記",
-      description: "閱讀 Day1 到 Day8 的每日圖文故事，重溫山海挑戰與團隊記憶。",
+      description: "閱讀已公開的 Day 1 完整圖文手記；每日路線與影片可於行程中分日回顧。",
       buttonText: "閱讀故事",
       icon: BookOpen,
       onClick: () => setCurrentTab("story-day1"),
@@ -97,23 +100,17 @@ export default function HomePage({ setCurrentTab }) {
           alt="2026 剖地瓜壯騎團隊完騎證書"
           className="w-full h-auto object-contain"
         />
+        <div className="px-4 py-3 text-center bg-amber-50/60 border-t border-amber-100 text-sm text-slate-700">
+          <p className="font-black text-biker-navy">完騎證書｜實際騎乘</p>
+          <p className="font-bold mt-1">{rideTotals.actualKm.toFixed(2)} km · 爬升 {rideTotals.actualElevationM.toLocaleString("en-US")} m</p>
+          <p className="text-xs mt-1 text-slate-600">行前計畫：{rideTotals.plannedKm} km · 爬升 {rideTotals.plannedElevationM.toLocaleString("en-US")} m</p>
+        </div>
       </div>
 
       {/* 第二層：年度前言文字 */}
       <div className="mb-6 bg-white border border-slate-100 p-6 rounded-2xl shadow-xs text-left">
         <div className="space-y-4 text-sm sm:text-base text-slate-600 leading-relaxed font-normal">
-          <p>
-            2026 年，剖地瓜壯騎團隊再度啟程，從台灣極北的富貴角燈塔出發，展開七天壯騎挑戰，最終抵達鵝鑾鼻燈塔。這趟旅程不只是一次單車路線的完成，更是一段由信任、節奏、互助與歡笑共同編織而成的團隊記憶。
-          </p>
-          <p>
-            七天之中，隊友們一路穿越北台灣山海、中央山脈周邊、日月潭、阿里山、南迴與恆春半島，完成總距離 747.92 公里、總爬升 12,298 公尺的挑戰。面對長距離騎乘、連續爬升、天候變化與體力考驗，全隊以彼此支持、互相照應的方式，一站一站往南推進。
-          </p>
-          <p>
-            本次行程由 <span className="font-bold text-slate-800">CP Volvo</span> 擔任團長與專案發起人，山神 <span className="font-bold text-slate-800">Evan</span> 安排行程並專業領騎，<span className="font-bold text-slate-800">莊茂昌</span> 提供支援車與後勤維修支援；其他隊友也分別在攝影紀錄、康樂互動、音樂陪伴與團隊照應中各司其職。正因為每一位成員都發揮團隊精神，這趟壯騎才能快快樂樂出門，平平安安回家。
-          </p>
-          <p>
-            2026 剖地瓜 2 圓滿成功之後，團長已經啟動 2027 剖地瓜 3 的規劃與報名，日期暫定為 <span className="font-bold text-biker-orange">2027/5/26～6/2</span>，名額七位。這代表剖地瓜不只是一次挑戰，而是一段正在延續的團隊傳統。
-          </p>
+          {tripIntro.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
         </div>
 
         {/* 製作說明（較小字、低調但清楚可見） */}
@@ -126,9 +123,18 @@ export default function HomePage({ setCurrentTab }) {
       <div className="mb-6 rounded-2xl overflow-hidden shadow-md border border-slate-100 bg-white">
         <img
           src={`${import.meta.env.BASE_URL}images/hero/poem-card.jpg`}
-          alt="七言絕句：北角揚風啟遠征，七日穿山踏海行。南燈一照同心路，剖瓜再續壯騎情。"
+          alt={`七言絕句：${tripPoem.join("")}`}
           className="w-full h-auto object-contain"
         />
+      </div>
+
+      <figure className="mb-6 bg-white p-4 rounded-2xl border border-amber-100 text-center">
+        <figcaption className="text-xs font-bold tracking-widest text-amber-700 mb-2">壯騎七言絕句</figcaption>
+        <blockquote className="font-serif text-lg font-bold leading-loose text-slate-800">{tripPoem.map(line => <p key={line}>{line}</p>)}</blockquote>
+      </figure>
+      <div className="mb-6 text-center">
+        <a href="/llms.txt" className="inline-flex items-center gap-2 rounded-xl border border-biker-navy/20 bg-white px-4 py-3 font-bold text-sm text-biker-navy hover:bg-slate-50"><BookOpen className="w-5 h-5" aria-hidden="true" /> 完整公開文字版（AI／閱讀）</a>
+        <p className="mt-2 text-xs text-slate-500">單一來源自動整理，涵蓋七天路線、計畫與實騎成果、成員、原版影片及已公開故事。</p>
       </div>
 
       {/* 開始探索行程按鈕 (與絕句圖文卡保持適當留白，讓情緒先收束) */}

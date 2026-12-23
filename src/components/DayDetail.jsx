@@ -1,10 +1,12 @@
-import { Info, Home, Video, Image, MessageSquare } from "lucide-react";
+import { Info, Home, Image, MessageSquare } from "lucide-react";
+import DailyFilm from "./DailyFilm";
 
 export default function DayDetail({ dayData }) {
-  const { lodging, media } = dayData;
+  const { lodging, media, day } = dayData;
 
   return (
     <div className="mt-5 border-t border-slate-100 pt-4">
+      <DailyFilm day={day} />
       {/* Lodging Detail & Rooms */}
       {lodging && (
         <div className="bg-white rounded-xl p-4 border border-slate-100 mb-4 text-xs md:text-sm">
@@ -68,14 +70,6 @@ export default function DayDetail({ dayData }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-slate-400 mt-3">
-          <div className="bg-white/60 rounded-lg p-2.5 border border-slate-100 flex items-center space-x-2">
-            <Video className="w-4 h-4 text-slate-300 flex-shrink-0" />
-            <div>
-              <span className="block font-semibold">每日團隊影片</span>
-              <span className="text-[10px] text-slate-300">media.teamVideoUrl</span>
-            </div>
-          </div>
-
           <div className="bg-white/60 rounded-lg p-2.5 border border-slate-100 flex items-center space-x-2">
             <Image className="w-4 h-4 text-slate-300 flex-shrink-0" />
             <div>

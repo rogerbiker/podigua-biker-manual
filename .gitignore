@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .vercel
 .env
+
+# Build-generated, source-linked public text export
+/public/llms.txt

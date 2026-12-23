@@ -6,7 +6,7 @@ export default function RoutePage({ setCurrentTab }) {
     {
       id: "story",
       title: "壯騎故事｜每日圖文手記",
-      description: "閱讀 Day1 到 Day8 的每日圖文故事，重溫每一段山海挑戰與團隊記憶。",
+      description: "閱讀目前已公開的 Day 1 完整圖文手記；其他日可回顧行程和影片。",
       buttonText: "閱讀故事",
       icon: BookOpen,
       onClick: () => setCurrentTab("story-day1"),

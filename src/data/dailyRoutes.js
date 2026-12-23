@@ -87,7 +87,7 @@ export const dailyRoutes = [
     day: 7,
     routeTitle: "高樹 ～ 鵝鑾鼻燈塔",
     startPoint: "高樹",
-    endPoint: "秀舍民宿",
+    endPoint: "鵝鑾鼻燈塔（完騎終點）",
     distanceKm: 124,
     elevationGainM: 284,
     descentM: "待 Roger 確認",

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { tripDays } from "../data/tripData";
+import { publicDays as tripDays, rideTotals } from "../data/publicManualData";
 import DayCard from "../components/DayCard";
 
 export default function TripOverview({ selectedDayId }) {
@@ -48,7 +48,7 @@ export default function TripOverview({ selectedDayId }) {
             <span>每日行程明細</span>
           </h2>
           <p className="text-xs text-slate-400 mt-1 font-medium">
-            點擊行程卡片可展開查看詳細地圖導航、入住須知與預留欄位。
+            點擊每日卡片展開行程、導航、住宿與原版影片。卡片里程與爬升皆為行前計畫。
           </p>
         </div>
 
@@ -71,6 +71,11 @@ export default function TripOverview({ selectedDayId }) {
 
 
 
+      <aside className="mb-5 rounded-xl border border-slate-200 bg-white p-4 text-sm leading-relaxed text-slate-700">
+        <p><strong>行前計畫：</strong>{rideTotals.plannedKm} km／爬升 {rideTotals.plannedElevationM.toLocaleString("en-US")} m</p>
+        <p><strong>實際完騎（證書）：</strong>{rideTotals.actualKm.toFixed(2)} km／爬升 {rideTotals.actualElevationM.toLocaleString("en-US")} m</p>
+        <p className="text-xs mt-2 text-slate-500">每日實騎數據尚未逐日校核，故不將每日計畫數字當作實騎；Day 8 為返家日。</p>
+      </aside>
       {/* Trip Days Cards Stack */}
       <div className="space-y-4">
         {tripDays.map((dayData) => (

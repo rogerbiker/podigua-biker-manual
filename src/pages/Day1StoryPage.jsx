@@ -47,8 +47,8 @@ export default function Day1StoryPage({ setCurrentTab }) {
         </p>
         <div className="text-[10px] text-slate-400 font-bold border-t border-b border-slate-200/80 py-2 mt-4 flex justify-center space-x-4">
           <span>📅 日期: 2026.05.27</span>
-          <span>🚴 距離: 約 130 km</span>
-          <span>🏔️ 爬升: 近 2,000 m</span>
+          <span>🚴 手記紀錄：約 130 km</span>
+          <span>🏔️ 手記爬升：近 2,000 m</span>
           <span>✍️ 撰文: Roger Coach & 阿亮</span>
         </div>
       </div>

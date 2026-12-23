@@ -14,12 +14,14 @@ export default function DayCard({ dayData, isExpanded, onToggle }) {
     dinner,
     reminders,
     otherNotes,
+    route,
+    highlight,
   } = dayData;
 
   // Format Date for better display (e.g. 5/27)
   const formatDate = (dateStr) => {
-    const d = new Date(dateStr);
-    return `${d.getMonth() + 1}/${d.getDate()}`;
+    const [, month, dayOfMonth] = dateStr.split("-");
+    return `${Number(month)}/${Number(dayOfMonth)}`;
   };
 
   // Helper to check if a navigation link is valid
@@ -33,38 +35,31 @@ export default function DayCard({ dayData, isExpanded, onToggle }) {
       }`}
     >
       {/* Header section clickable to toggle expansion */}
-      <div
+      <button
+        type="button"
         onClick={onToggle}
-        className="p-5 flex items-center justify-between cursor-pointer select-none bg-gradient-to-r hover:from-slate-50 hover:to-white transition-all duration-150"
+        aria-expanded={isExpanded}
+        aria-controls={`day-detail-${day}`}
+        className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 cursor-pointer select-none bg-gradient-to-r hover:from-slate-50 hover:to-white transition-all duration-150"
       >
-        <div className="flex items-center space-x-4">
-          {/* Day Circle badge */}
-          <div className="flex flex-col items-center justify-center bg-biker-navy-dark text-white rounded-xl py-2 px-3 min-w-[56px] shadow-sm">
+        <div className="min-w-0 flex items-start gap-3 flex-1">
+          <div className="flex shrink-0 flex-col items-center justify-center bg-biker-navy-dark text-white rounded-xl py-2 px-3 min-w-[52px] shadow-sm">
             <span className="text-[10px] uppercase font-bold tracking-wider text-slate-300">Day</span>
             <span className="text-xl font-black leading-none">{day}</span>
           </div>
-
-          <div>
-            <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold text-biker-orange bg-biker-orange/15 px-2 py-0.5 rounded-md">
-                {formatDate(date)}
-              </span>
-              <span className="text-xs text-slate-400 font-medium">
-                {distanceKm > 0 ? `${distanceKm} km` : "非騎乘日"}
-                {elevationM > 0 && ` / 爬升 ${elevationM} m`}
-              </span>
+          <div className="min-w-0 flex-1">
+            <span className="text-xs font-bold text-biker-orange bg-biker-orange/15 px-2 py-0.5 rounded-md">{formatDate(date)}</span>
+            <h3 className="text-base md:text-lg font-bold text-slate-800 mt-1 break-words">{highlight || title}</h3>
+            <p className="text-sm font-semibold text-slate-700 mt-1 break-words">{route?.startPoint || title}{route?.endPoint && ` → ${route.endPoint}`}</p>
+            <div className="text-xs mt-2 text-slate-600 font-medium flex flex-wrap gap-x-3 gap-y-1">
+              {distanceKm > 0 ? <><span>計畫 {distanceKm} km</span><span>計畫爬升 {elevationM.toLocaleString("en-US")} m</span></> : <span>非騎乘日</span>}
             </div>
-            <h3 className="text-base md:text-lg font-bold text-slate-800 mt-1">
-              {title}
-            </h3>
           </div>
         </div>
-
-        {/* Toggle Icon */}
-        <div className="text-slate-400 p-1 hover:bg-slate-100 rounded-full transition-colors">
+        <div className="text-slate-400 shrink-0 p-1 rounded-full transition-colors" aria-hidden="true">
           {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
         </div>
-      </div>
+      </button>
 
       {/* Quick summary line (only when collapsed) */}
       {!isExpanded && (
@@ -77,26 +72,32 @@ export default function DayCard({ dayData, isExpanded, onToggle }) {
 
       {/* Expanded Details section */}
       {isExpanded && (
-        <div className="px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/50">
+        <div id={`day-detail-${day}`} className="px-5 pb-5 pt-3 border-t border-slate-100 bg-slate-50/50">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {/* Left Column: Schedule & Food & Lodging */}
             <div className="space-y-4">
               {/* Daily Stats Table */}
               <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100">
                 <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                  行程統計
+                  行前計畫統計
                 </h4>
                 <div className="grid grid-cols-2 gap-2 text-sm">
                   <div>
-                    <span className="text-slate-400">預計距離：</span>
+                    <span className="text-slate-400">計畫距離：</span>
                     <span className="font-bold text-slate-700">{distanceKm > 0 ? `${distanceKm} km` : "－"}</span>
                   </div>
                   <div>
-                    <span className="text-slate-400">總計爬升：</span>
+                    <span className="text-slate-400">計畫爬升：</span>
                     <span className="font-bold text-slate-700">{elevationM > 0 ? `${elevationM} m` : "－"}</span>
                   </div>
                 </div>
               </div>
+
+              {route && <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-2 text-sm">
+                <h4 className="font-bold text-slate-700">計畫路線節點</h4>
+                <p className="text-xs text-slate-600 leading-relaxed">{route.keySegments.join(" → ")}</p>
+                <p className="text-xs text-slate-600 leading-relaxed">{route.routeNotes}</p>
+              </div>}
 
               {/* Meals & Lodging */}
               <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-100 space-y-3.5">
